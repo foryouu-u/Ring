@@ -79,7 +79,7 @@ addEventListener('resize',resize);matchMedia('(prefers-color-scheme: dark)').add
 
 let drag=0,down=false,lx=0,mv=0,opened=false,tO=0,wobO=0;
 addEventListener('pointerdown',e=>{down=true;lx=e.clientX;mv=0});
-addEventListener('pointermove',e=>{if(down){drag+=(e.clientX-lx)*.012;mv+=Math.abs(e.clientX-lx);lx=e.clientX}});
+addEventListener('pointermove',e=>{if(down){drag+=(e.clientX-lx)*.004;mv+=Math.abs(e.clientX-lx);lx=e.clientX}});
 const bursts=[];let curAng=0;
 function hit(px,py){if(!opened||(performance.now()-t0)/1000-tO<2)return;
   const gy=cy-1.49*scale,dg=Math.hypot(px-cx,py-gy),ex=(px-cx)/(Math.max(.15,Math.abs(Math.cos(curAng)))*scale),ey=(py-cy)/scale,dr=Math.hypot(ex,ey);
@@ -104,7 +104,7 @@ const put=(c,rr,ch,a,col=0)=>{c=Math.round(c);rr=Math.round(rr);if(c<0||rr<0||c>
 function frame(now){
   requestAnimationFrame(frame);
   if(now-last<32)return;const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000;
-  const op=opened?Math.min(1,(t-tO)/3.4):0,ang=drag+(opened?wobO+(t-tO)*.62:.5*Math.sin(t*.9)),ca=Math.cos(ang),sa=Math.sin(ang),tl=.2,ct=Math.cos(tl),st=Math.sin(tl),fr=Math.floor(t*7);
+  const op=opened?Math.min(1,(t-tO)/3.4):0,ang=drag+(opened?wobO+(t-tO)*.15:.5*Math.sin(t*.9)),ca=Math.cos(ang),sa=Math.sin(ang),tl=.2,ct=Math.cos(tl),st=Math.sin(tl),fr=Math.floor(t*7);
   curAng=ang;const lp=Math.min(1,op/.25),phi=(1-Math.pow(1-lp,2))*1.9,cph=Math.cos(phi),sph=Math.sin(phi),rp=Math.max(0,Math.min(1,(op-.2)/.6)),e=1-Math.pow(1-rp,3),rv=opened&&op>.04,rs=.2+.8*e,ry=-.38*(1-e),bd=Math.pow(Math.max(0,(e-.5)/.5),1.5)*2.4,fade=1-Math.max(0,Math.min(1,(e-.55)/.45));
   zb.fill(-1e9);kd.fill(0);outLv.fill(-1);outCh.fill(32);outCol.fill(0);
   /* dust */
